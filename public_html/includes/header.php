@@ -2,6 +2,7 @@
 /** @var string $title  @var string $desc  @var string $page  @var bool $light  @var ?string $og */
 $light = $light ?? true;
 $og    = $og ?? shot('sharma-residence');
+if (is_file(ROOT . "/assets/images/$og-800.webp")) $og .= '-800'; // link previews need a light file
 $path  = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 ?>
 <!DOCTYPE html>

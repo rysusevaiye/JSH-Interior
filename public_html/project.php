@@ -8,6 +8,9 @@ $plans = plans($slug);
 $wide  = array_values(array_filter($all, 'is_wide'));
 // The cover is already the banner, so it only joins the gallery when there are few other wide shots.
 $more   = array_values(array_diff($wide, [$all[0]]));
+// Small photographs blur when stretched across the gallery, so they go in Details when there are enough large ones.
+$large  = array_values(array_filter($more, fn ($s) => size_of($s)[0] >= 1200));
+if (count($large) >= 3) $more = $large;
 $slides = count($more) >= 3 ? array_slice($more, 0, 10) : (count($wide) >= 2 ? $wide : []);
 $others = array_values(array_diff($all, $slides, [$all[0]]));
 

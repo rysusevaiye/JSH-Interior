@@ -25,7 +25,7 @@ Preview locally: `php -S localhost:8000 -t public_html dev-router.php`
 | WhatsApp button: number, questions, options, wording | settings block at the top of `public_html/assets/whatsapp/wa-builder.js` |
 | Photographs | `public_html/assets/images/projects/<slug>/<slug>-01.webp` and so on; 01 is the cover |
 
-New photographs appear automatically. A smaller `<name>-800.webp` beside each one is optional, but makes phones load faster.
+New photographs appear automatically. Export them about 2560px wide so they stay sharp on big screens. Smaller `<name>-800.webp` and `<name>-1600.webp` copies beside each one are optional, but make phones and laptops load faster.
 
 ## Content inventory
 

@@ -58,7 +58,7 @@ part('gallery', ['dark' => true, 'slides' => [
     [shot('thakur-residence'), 'Thakur Residence, Avinash Chitwan'],
     [shot('ms-music-studio'), 'Lounge at M&S Music Studio, Mumbai'],
     [shot('goodluck-residence', 3), 'The completed C9 Residence'],
-    [shot('flat-a-902', 8), 'Living room wall with light lines, Flat A-902'],
+    [shot('flat-a-902'), 'Timber screen in the living room, Flat A-902'],
     [shot('wings-complex'), 'Wings Complex, Mowa, Raipur'],
     [shot('5152-crest-greens', 5), 'Reinforcement on site, 5152 Crest Greens'],
 ]]);
