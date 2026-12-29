@@ -5,7 +5,7 @@
 
   /* ================= SETTINGS: edit here ================= */
   var SETTINGS = {
-    phone: '918847233610',            // country code + number, no plus sign
+    phone: '919685313355',            // country code + number, no plus sign
     company: 'Jai Shree Homes',
     button: 'WhatsApp us',
     questions: {

@@ -8,7 +8,7 @@ return [
     'tagline'   => 'Build Your Dreams',
     'founded'   => '2016',
     'domain'    => 'https://www.jaishreehomes.in',
-    'phone'     => ['+91 88472 33610', '+91 97730 63030'],
+    'phone'     => ['+91 96853 13355'],
     'email'     => 'jaishreehomes1@gmail.com',
     'address'   => ['B-57, Gitanjali Nagar, Sector 2', 'Avanti Vihar Road, near Apollo Pharmacy', 'Raipur 492001 (C.G.)'],
     'map_query' => 'B-57 Gitanjali Nagar Sector 2 Avanti Vihar Road Raipur 492001',
@@ -23,6 +23,6 @@ return [
     'social'    => [
         'facebook'  => '',
         'instagram' => '',
-        'whatsapp'  => 'https://wa.me/918847233610',
+        'whatsapp'  => 'https://wa.me/919685313355',
     ],
 ];

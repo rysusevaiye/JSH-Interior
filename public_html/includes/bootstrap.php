@@ -74,8 +74,11 @@ function picture(string $img, string $alt, string $sizes = '100vw', bool $eager 
 {
     [$w, $h] = size_of($img);
     $src = asset("images/$img.webp");
-    $set = is_file(ROOT . "/assets/images/$img-800.webp")
-        ? ' srcset="' . e(asset("images/$img-800.webp")) . ' 800w, ' . e($src) . ' ' . $w . 'w" sizes="' . e($sizes) . '"' : '';
+    $small = '';
+    foreach ([800, 1600] as $sw) {
+        if (is_file(ROOT . "/assets/images/$img-$sw.webp")) $small .= e(asset("images/$img-$sw.webp")) . " {$sw}w, ";
+    }
+    $set = $small ? ' srcset="' . $small . e($src) . ' ' . $w . 'w" sizes="' . e($sizes) . '"' : '';
     return '<img src="' . e($src) . '"' . $set . ' width="' . $w . '" height="' . $h . '" alt="' . e($alt) . '"'
         . ($class ? ' class="' . $class . '"' : '')
         . ($eager ? ' fetchpriority="high"' : ' loading="lazy"') . ' decoding="async">';
