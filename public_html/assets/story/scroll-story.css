@@ -1,0 +1,67 @@
+/* Scroll story: a pinned section where scrolling wipes from drawing to finished house.
+   Scoped under .jss so it can't clash with the host site. */
+.jss{--paper:#FFFFFF;--ink:#161618;--soft:#3E3E3E;--line:#E5CCBA;--orange:#C17339;--orange-hover:#D48B53;--sans:"Outfit","Helvetica Neue",Arial,sans-serif;--serif:"STIX Two Text","Times New Roman",serif;
+  --head:80px;      /* height of the site's fixed header; 0px if there isn't one */
+  height:620vh;     /* scroll length: smaller = faster story */
+  background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.jss *{box-sizing:border-box;margin:0}
+.jss :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.jss .pin{position:sticky;top:0;height:100vh;height:100svh;padding-top:var(--head);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;overflow:hidden}
+
+/* words on the left */
+.jss .words{position:relative;align-self:stretch;margin-left:clamp(20px,4vw,64px);min-width:0}
+.jss .cap{position:absolute;inset:0 36px 60px 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .45s,visibility 0s .35s}
+.jss .cap.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.jss h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.95rem,3.3vw,3.1rem);letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+.jss .cap p{max-width:34ch;font-size:1.16rem;color:var(--soft);text-wrap:pretty}
+.jss .cap .hint{color:var(--ink);font-size:1rem;padding-top:18px;border-top:2px solid var(--orange)}
+.jss .jss-btn{display:inline-block;background:var(--orange);color:var(--ink);font-weight:500;text-decoration:none;padding:.68em 1.25em;border-radius:3px;transition:background .2s}
+.jss .jss-btn:hover{background:var(--orange-hover)}
+
+/* pictures on the right, stacked; the script wipes each one up over the last */
+.jss .stage{position:relative;aspect-ratio:1440/1150;width:min(62vw,calc((100svh - var(--head)) * 1.252));overflow:hidden;align-self:center}
+.jss .lines,.jss .layer,.jss .layer img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.jss .lines path{stroke-dasharray:1;stroke-dashoffset:1;animation:jss-draw 1.9s cubic-bezier(.2,.4,.2,1) forwards paused}
+.jss.seen .lines path{animation-play-state:running}
+@keyframes jss-draw{to{stroke-dashoffset:0}}
+.jss .layer{clip-path:inset(100% 0 0 0);will-change:clip-path}
+.jss .layer img{object-fit:cover}
+.jss .paper{background:var(--paper)}
+.jss .paper img{mix-blend-mode:multiply}
+.jss .plan img{object-fit:contain;padding:2%}
+.jss .edge{position:absolute;left:0;right:0;height:3px;background:var(--orange);top:0;opacity:0}
+
+/* stage buttons */
+.jss .steps{position:absolute;left:clamp(20px,4vw,64px);bottom:30px;display:flex;gap:20px}
+.jss .steps button{font:inherit;cursor:pointer;background:none;border:0;padding:8px 0;color:var(--soft);font-size:1rem;border-bottom:2px solid var(--line)}
+.jss .steps button.on{color:var(--ink);border-color:var(--orange)}
+
+@media(max-width:820px){
+  .jss{--head:77px;font-size:17px}
+  .jss .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start}
+  .jss .stage{width:100%;grid-row:1}
+  .jss .words{grid-row:2;margin-inline:20px}
+  .jss .cap{inset:24px 0 64px;justify-content:flex-start;gap:12px}
+  .jss .cap p{font-size:1.06rem;max-width:40ch}.jss .cap .hint{padding-top:12px}
+  .jss .steps{left:20px;right:20px;bottom:14px;justify-content:space-between;gap:8px}.jss .steps button{font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){.jss .lines path{animation:none;stroke-dashoffset:0}.jss .cap{transition:none}}
+
+/* Added for this site: screens the original layout did not fit */
+@media(min-width:821px) and (max-width:1100px){ /* small laptops: keep the buttons clear of the picture */
+  .jss .stage{width:min(54vw,calc((100svh - var(--head)) * 1.252))}
+  .jss .steps{gap:14px}
+}
+@media(max-width:820px) and (max-height:620px) and (orientation:portrait){ /* very short phones */
+  .jss .stage{width:min(100%,45svh);justify-self:center}
+  .jss .cap{inset:14px 0 58px;gap:8px}.jss .cap .hint{padding-top:8px}
+}
+@media(max-width:820px) and (max-height:500px) and (orientation:landscape){ /* phones held sideways */
+  .jss{font-size:15px}
+  .jss .pin{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center}
+  .jss .stage{grid-row:1;width:min(46vw,calc((100svh - var(--head)) * 1.252))}
+  .jss .words{grid-row:1;margin-inline:20px 0}
+  .jss h2{font-size:1.5rem}
+  .jss .cap{inset:0 18px 50px 0;justify-content:center;gap:9px}.jss .cap p{font-size:.95rem}.jss .cap .hint{padding-top:8px}
+  .jss .steps{right:auto;bottom:8px;gap:12px}.jss .steps button{font-size:.82rem}
+}
